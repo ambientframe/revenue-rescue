@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ ! -d node_modules ]]; then
+  ./scripts/bootstrap
+fi
+echo "Seeding via API once the server is up is done in the UI (Load canonical night)."
+echo "Starting Revenue Rescue on http://127.0.0.1:3451"
+exec ./node_modules/.bin/next dev --port 3451

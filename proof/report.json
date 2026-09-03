@@ -1,0 +1,44 @@
+{
+  "repo": "revenue-rescue",
+  "generatedAt": "2026-09-03T04:48:39.306Z",
+  "commit": null,
+  "maturity": [
+    "fixture-backed",
+    "internally tested",
+    "browser-verified"
+  ],
+  "providerMode": "fixture/local",
+  "realProviderEval": "NOT RUN",
+  "checks": [
+    "tsc --noEmit",
+    "vitest unit+property",
+    "classification eval",
+    "next build",
+    "playwright desktop+mobile",
+    "fault-injection",
+    "secret scan"
+  ],
+  "classification": {
+    "correct": 16,
+    "total": 16,
+    "errors": []
+  },
+  "faultInjection": {
+    "invariant": "no duplicate externally visible acknowledgment from replayed inbound",
+    "defect": "disabled event-id and inbound-id idempotency guards",
+    "brokenExitCode": 1,
+    "brokenFailedAsIntended": true,
+    "restoredExitCode": 0,
+    "restoredGreen": true,
+    "brokenStderrTail": "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n RUN  v3.2.7 /Users/tophermichael/github-portfolio/revenue-rescue\n\n ❯ tests/unit/engine.test.ts (14 tests | 1 failed | 13 skipped) 6ms\n   ↓ canonical HVAC emergency > runs inbound → validate → classify → ack → route → SLA\n   × canonical HVAC emergency > duplicate inbound does not send a second acknowledgment 5ms\n     → expected +0 to be 1 // Object.is equality\n   ↓ canonical HVAC emergency > out-of-order classification is parked until receive\n   ↓ canonical HVAC emergency > missing contact fails safe to invalid and waits for a human\n   ↓ canonical HVAC emergency > uncertain classification never auto-acks\n   ↓ canonical HVAC emergency > spam is held for human discard, never auto-discarded\n   ↓ canonical HVAC emergency > schema-invalid model output never becomes category\n   ↓ canonical HVAC emergency > downstream failure after retry waits for a human\n   ↓ canonical HVAC emergency > SLA clock breach escalates without a second owner ping on replay\n   ↓ canonical HVAC emergency > replay of the event log reproduces state\n   ↓ policy and schema > acks contain no arrival promise or price\n   ↓ policy and schema > strict schema rejects extra fields\n   ↓ policy and schema > low confidence becomes uncertain\n   ↓ policy and schema > validateLead fails without contact\n\n Test Files  1 failed (1)\n      Tests  1 failed | 13 skipped (14)\n   Start at  21:48:38\n   Duration  205ms (transform 40ms, setup 0ms, collect 50ms, tests 6ms, environment 0ms, prepare 25ms)\n\n"
+  },
+  "screenshots": [
+    "desktop-canonical.png",
+    "mobile-canonical.png"
+  ],
+  "limitations": [
+    "Default classifier is a bounded fixture, not a paid model.",
+    "Downstream SMS/email is simulated.",
+    "No live HVAC inbox is connected."
+  ]
+}

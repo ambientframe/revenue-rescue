@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+coverage
+*.log
+playwright-report
+test-results
+data/*.json
+.env
+.env.local
+proof/vitest.json
+tsconfig.tsbuildinfo
+.DS_Store

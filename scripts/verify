@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ROOT="$(pwd)"
+mkdir -p proof/screenshots data
+
+if [[ ! -d node_modules ]]; then
+  ./scripts/bootstrap
+fi
+
+echo "== typecheck"
+./node_modules/.bin/tsc --noEmit
+
+echo "== unit + property tests"
+./node_modules/.bin/vitest run --reporter=default --reporter=json --outputFile=proof/vitest.json
+
+echo "== classification eval"
+./node_modules/.bin/tsx tests/eval/run.ts
+
+echo "== production build"
+./node_modules/.bin/next build
+
+echo "== browser smoke"
+./node_modules/.bin/playwright test
+
+echo "== fault-injection (temporary defect, then restore)"
+./node_modules/.bin/tsx scripts/fault-inject.ts
+
+echo "== secret/dependency scan"
+if command -v rg >/dev/null; then
+  if rg -n --hidden -g '!node_modules' -g '!.next' -g '!proof/vitest.json' 'sk-[a-zA-Z0-9]{10,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |OPENSSH )?PRIVATE KEY' . ; then
+    echo "FAIL: secret-like material found"
+    exit 1
+  else
+    echo "no high-confidence secrets found"
+  fi
+else
+  echo "rg not found; skipping ripgrep secret scan"
+fi
+
+echo "== write proof report"
+./node_modules/.bin/tsx scripts/write-proof.ts
+
+echo "verify ok"

@@ -1,0 +1,8 @@
+{
+  "name": "classification_goldens",
+  "total": 16,
+  "correct": 16,
+  "errors": [],
+  "schemaInvalid": 0,
+  "hallucinatedFields": 0
+}

@@ -1,0 +1,32 @@
+{
+  "name": "revenue-rescue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inbound HVAC lead response: event-driven state machine with SLA, idempotency, and human escalation.",
+  "scripts": {
+    "dev": "next dev --port 3451",
+    "build": "next build",
+    "start": "next start --port 3451",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --reporter=default --reporter=json --outputFile=proof/vitest.json",
+    "eval": "npx tsx tests/eval/run.ts",
+    "e2e": "playwright test",
+    "fault-inject": "npx tsx scripts/fault-inject.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "fast-check": "^4.3.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
